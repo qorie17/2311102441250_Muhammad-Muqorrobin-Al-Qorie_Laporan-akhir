@@ -1,6 +1,25 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Http;
+
+
+Route::get('/test-destination', function () {
+    $response = Http::withOptions([
+        'verify' => false,
+    ])->withHeaders([
+        'Authorization' => 'Bearer ' . env('KOMERCE_API_KEY'),
+        'Origin' => env('APP_URL'),
+        'Accept' => 'application/json',
+    ])->get(env('KOMERCE_BASE_URL') . '/domestic-destination');
+
+    return [
+        'status' => $response->status(),
+        'headers' => $response->headers(),
+        'body' => $response->body(),
+    ];
+});
+
 
 /*
 |--------------------------------------------------------------------------

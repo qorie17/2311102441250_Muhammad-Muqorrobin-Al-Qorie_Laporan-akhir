@@ -46,30 +46,20 @@
                                 	<input type="text" name="address2" value="{{ old('address2', auth()->user()->address2) }}">
 								</div>
 							</div>
-							<div class="col-md-12">
-								<div class="checkout-form-list">
-									<label>Provinsi<span class="required">*</span></label>
-									<select name="province_id" id="shipping-province">
-										<option value="">-- Pilih Provinsi --</option>
-										@foreach($provinces as $id => $province)
-											<option {{ auth()->user()->province_id == $id ? 'selected' : null }} value="{{ $id }}">{{ $province }}</option>
-										@endforeach
-									</select>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="checkout-form-list">
-									<label>City<span class="required">*</span></label>	
-									<select name="shipping_city_id" id="shipping-city">
-										<option value="">-- Pilih Kota --</option>
-										@if($cities)
-											@foreach($cities as $id => $city)
-												<option value="{{ $id }}">{{ $city }}</option>
-											@endforeach	
-										@endif
-									</select>
-								</div>
-							</div>
+							<!-- Provinsi -->
+<div class="col-md-12">
+	<div class="checkout-form-list">
+		<label>Provinsi <span class="required">*</span></label>
+		<input type="text" name="province_name" placeholder="Contoh: Jawa Barat" value="{{ old('province_name', auth()->user()->province_name ?? '') }}">
+	</div>
+</div>
+							<!-- Kota -->
+<div class="col-md-6">
+	<div class="checkout-form-list">
+		<label>City <span class="required">*</span></label>
+		<input type="text" name="city_name" placeholder="Contoh: Bandung" value="{{ old('city_name', auth()->user()->city_name ?? '') }}">
+	</div>
+</div>
 							<div class="col-md-6">
 								<div class="checkout-form-list">
 									<label>Postcode / Zip <span class="required">*</span></label>										
@@ -208,12 +198,13 @@
 										<th>Tax</th>
 										<td><span class="amount">jnfjk</span></td>
 									</tr> -->
-									<tr class="cart-subtotal">
-										<th>Shipping Cost (100 kg)</th>
-										<td><select id="shipping-cost-option" required name="shipping_service">
-											
-										</select></td>
-									</tr>
+								<tr class="cart-subtotal">
+	<th>Shipping Cost (100 kg)</th>
+	<td>
+		<input type="text" name="shipping_service_name" placeholder="Contoh: JNE - REG Rp20000" value="{{ old('shipping_service_name') }}" required>
+	</td>
+</tr>
+
 									<tr class="order-total">
 										<th>Order Total</th>
 										<td><strong>Rp<span class="total-amount">{{ Cart::subtotal(0, ",", ".") }}</span></strong>
